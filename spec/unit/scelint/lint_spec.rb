@@ -86,6 +86,24 @@ RSpec.describe Scelint::Lint do
     end
   end
 
+  context 'with confines that include module_name or module_version' do
+    subject(:lint) do
+      described_class.new([File.join(File.expand_path('../../fixtures', __dir__), 'modules', 'test_module_19')])
+    end
+
+    it 'collects the facts from a confine that also names a module' do
+      expect(lint.confines).to include({ 'os' => { 'family' => 'RedHat' } })
+    end
+
+    it 'never uses module_name or module_version as facts' do
+      expect(lint.confines).to all(satisfy { |confine| !confine.key?('module_name') && !confine.key?('module_version') })
+    end
+
+    it 'adds nothing for a confine that only names a module' do
+      expect(lint.confines.count).to eq(1)
+    end
+  end
+
   context 'with revision drift allowed' do
     def lint_with(index, patterns)
       described_class.new([File.join(File.expand_path('../../fixtures', __dir__), 'modules', "test_module_#{index}")],

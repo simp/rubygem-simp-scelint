@@ -1,0 +1,21 @@
+---
+version: 2.0.0
+ce:
+  19_ce1:
+    controls:
+      19_control1: true
+  # Confined by module as well as by a fact.  Validation should still use the
+  # fact, and never the module keys, which are not facts.
+  19_ce_module_and_fact:
+    controls:
+      19_control1: true
+    confine:
+      os.family: RedHat
+      module_name: simp-nonexistent
+      module_version: '>= 1.0.0'
+  # Confined by module only, so it contributes no facts.
+  19_ce_module_only:
+    controls:
+      19_control1: true
+    confine:
+      module_name: simp-nonexistent
