@@ -717,11 +717,18 @@ module Scelint
 
       [:profiles, :ces, :checks, :controls].each do |type|
         data.public_send(type).each_value do |value|
-          # FIXME: This is calling a private method
-          value.send(:fragments).each_value do |v|
+          # Read the raw fragments, not the confined ones: this collects
+          # every confine block in the data, whatever the current facts.
+          value.component[:fragments].each_value do |v|
             next unless v.is_a?(Hash)
-            next unless v.key?('confine')
-            normalize_confinement(v['confine']).each do |confine|
+            next unless v['confine'].is_a?(Hash)
+
+            # module_name and module_version confine against the modules in
+            # the environment, not facts, so they can't be used as facts.
+            facts = v['confine'].except('module_name', 'module_version')
+            next if facts.empty?
+
+            normalize_confinement(facts).each do |confine|
               @confines << confine unless @confines.include?(confine)
             end
           end

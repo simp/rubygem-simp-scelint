@@ -1,3 +1,10 @@
+### 0.9.0 / 2026-12-23
+* Require compliance_engine 2.x
+* Fix a crash on a check or profile that is a list instead of a hash, with
+  compliance_engine 2.x
+* Fix Hiera validation skipping the facts in a `confine` that also names a
+  module with `module_name`
+
 ### 0.8.0 / 2026-11-24
 * **BREAKING:** Report an error when a check's `value` is `null`. A `null`
   overrides lower Hiera layers with the parameter's default. Remove the

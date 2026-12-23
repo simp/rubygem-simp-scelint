@@ -1,0 +1,10 @@
+---
+version: 2.0.0
+checks:
+  19_check1:
+    type: puppet-class-parameter
+    settings:
+      parameter: test_module_19::test_param
+      value: a string
+    ces:
+    - 19_ce1
